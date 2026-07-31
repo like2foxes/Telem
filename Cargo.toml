@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/telem-cli", "crates/telem-core","crates/telem-server", "tests"]
+resolver = "2"
+
+[workspace.dependencies]
+axum = "0.7"
+reqwest = "0.12"
+serde = { version = "1", features = ["derive"] }
+tokio = { "version" = "1", features = ["full"] }
+clap = { "version" = "4", features = ["derive"] }
+anyhow = "1"
+toml = "1"
+tempfile = "3"
+assert_cmd = "2"
+predicates = "3"

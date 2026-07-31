@@ -1,0 +1,13 @@
+[package]
+name = "tests"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+telem-cli = { path = "../crates/telem-cli" }
+
+[dev-dependencies]
+tokio.workspace = true
+tempfile.workspace = true
+assert_cmd.workspace = true
+predicates.workspace = true

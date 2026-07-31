@@ -1,0 +1,18 @@
+[project]
+name = "{project_name}"
+
+# ── Actions ───────────────────────────────────────────────────────────────────
+
+[actions.hello]
+command = "echo"
+args = ["hello", "world"]
+
+[actions.hello_again]
+command = "echo"
+args = ["hello", "world", "again"]
+
+# ── Workflows ─────────────────────────────────────────────────────────────────
+
+[workflows.dev]
+description = "Say hello and then say it again"
+actions = ["hello", "hello_again"]
