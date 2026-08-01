@@ -1,5 +1,9 @@
-use anyhow::Result;
+use std::{env::current_dir, fs, path};
+
+use anyhow::{Result, anyhow};
 use clap::{Args, Parser, Subcommand};
+
+const DEFAULT_CONFIG: &str = "telem.toml";
 
 #[derive(Debug, Parser)]
 #[command(author, version, about)]
@@ -28,15 +32,19 @@ pub enum ConfigSubcommands {
 
 pub fn run(args: CliArgs) -> Result<()> {
     match args.subcommands {
-        Subcommands::Config(confargs) => {
-            match confargs.subcommands {
-                ConfigSubcommands::Init => {
-                    todo!()
+        Subcommands::Config(confargs) => match confargs.subcommands {
+            ConfigSubcommands::Init => {
+                let dir = current_dir()?;
+                if let Some(path) = dir.to_str() {
+                    println!("working on {}", path);
+                } else {
+                    println!("nothing");
                 }
-                ConfigSubcommands::Validate => todo!(),
-                ConfigSubcommands::Show => todo!(),
+                fs::File::create_new(dir.join(DEFAULT_CONFIG))?;
             }
-        }
+            ConfigSubcommands::Validate => todo!(),
+            ConfigSubcommands::Show => todo!(),
+        },
     }
     Ok(())
 }
