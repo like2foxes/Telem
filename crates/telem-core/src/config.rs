@@ -1,7 +1,6 @@
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
-use toml::Table;
-use std::{collections::HashMap, fs, path::PathBuf};
+use std::{collections::HashMap, path::PathBuf};
 
 #[derive(Serialize, Deserialize)]
 pub struct Configuration {
@@ -42,7 +41,7 @@ pub struct Config {
 }
 
 impl Config {
-    fn init(path: PathBuf) -> Result<Self>  {
+    fn init(_path: PathBuf) -> Result<Self>  {
         todo!()
     }
 }
