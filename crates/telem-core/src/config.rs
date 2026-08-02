@@ -37,12 +37,13 @@ pub struct FlowConf {
 }
 
 pub struct Config {
-    conifguration: Configuration
+    conifguration: Configuration,
 }
 
 impl Config {
-    fn init(_path: PathBuf) -> Result<Self>  {
+    fn init(_path: PathBuf) -> Result<Self> {
         todo!()
     }
 }
-const DEFAULT_CONFIG: &str = include_str!("../../../assets/default_telem.toml");
+pub const DEFAULT_CONFIG: &str =
+    include_str!("../../../assets/default_telem.toml");

@@ -1,6 +1,6 @@
 use anyhow::{Ok, Result};
 use clap::Parser;
-use telem_cli::cli::{run, CliArgs};
+use telem_cli::cli::{CliArgs, run};
 
 #[tokio::main]
 async fn main() -> Result<()> {
