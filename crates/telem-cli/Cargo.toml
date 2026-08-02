@@ -8,6 +8,7 @@ name = "telem"
 path = "src/main.rs"
 
 [dependencies]
+telem-core = { path = "../telem-core"}
 tokio.workspace = true
 anyhow.workspace = true
 clap.workspace = true
