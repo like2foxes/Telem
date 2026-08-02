@@ -35,3 +35,19 @@ fn init_create_default_config_once() {
             dir.path().to_str().unwrap()
         )));
 }
+
+#[test]
+fn init_create_file_with_contents() {
+    let dir = tempfile::tempdir().unwrap();
+    Command::cargo_bin("telem")
+        .unwrap()
+        .args(&["config", "init"])
+        .current_dir(&dir)
+        .assert()
+        .success();
+
+    let configpath = dir.path().join(CONFIG_NAME);
+    let project_name = dir.path().file_name().unwrap();
+    let file = fs::read_to_string(configpath).unwrap();
+    assert!(file.contains(project_name.to_str().unwrap()));
+}
